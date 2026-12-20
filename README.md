@@ -15,6 +15,7 @@ Author: Aries Drake Hilton (Frozen In Flames). December 19, 2026.
 | Likeness state | View, framing, and environment proxy traits of a reference render, plus scene traits of the procedural renderer | Twin-state phenograms, sample phenograms |
 | Selection | Owner verdict as fitness function over generated variants | Selection protocol, Section 4 |
 | Phonogram | Normalized voice trait vector in [0,1]^16: pitch, formants, timbre, cadence, breath, resonance | `phonogram` record, schema `fif-phonogram/1`, Section 9 |
+| Phoneme array | Input-driven concatenative synthesis: user words, dictionary phoneme arrays, recorded unit library, crossfade assembly | `speak.py`, `phoneme_array.py`, Section 10 |
 
 ## Abstract
 
@@ -230,6 +231,83 @@ and voice, is the composition this extension adds: renderer-independent
 identity state, owner verdict as fitness, corpus multiplication under an
 ownership constraint, in sound as in image.
 
+## 10. Phoneme array: articulation from recorded units
+
+The phonogram traverses voice trait space. The phoneme array articulates:
+it sounds out arbitrary user words using only the author's recorded
+phoneme units, with no third-party model weights and no fine-tune of
+another party's voice model. One input-driven system serves every
+request; no new code is written per utterance.
+
+### 10.1 Architecture
+
+Pipeline: user text is tokenized; each word is resolved through a
+dictionary of word phoneme arrays (250+ entries) with a rule-based
+grapheme-to-phoneme fallback for unknown words; digits expand to number
+words and single letters call the recorded letter unit directly; the
+resulting phoneme array per word is assembled from a unit library sliced
+from the author's recorded letter names, with 12 ms crossfades, duration
+caps, word gaps, and pitch-contour and cadence prosody informed by the
+phonogram traits of Section 9. The command line form is
+`python3 speak.py "any words" out.wav`, which prints the phoneme array
+for every word before writing the WAV, so the pronunciation plan is
+inspectable rather than opaque.
+
+Source recordings are not included in this repository. The code reads a
+local corpus directory named by the `FIF_VOICE_CORPUS` environment
+variable. Unit inventory, per-unit content hashes, and provenance are
+recorded in `phoneme-array/inventory.json`: 25 phoneme units and 36 word
+units. One gap is reported rather than concealed: the phoneme HH has no
+recorded unit and routes through a labeled fallback map, as do ten other
+phonemes without direct units.
+
+### 10.2 Alphabet proof and root-cause record
+
+`phoneme-array/alphabet.wav` is the proof artifact: the recorded letter
+units called in sequence, A through Z, verified by transcription proxy
+with no numbers present. SHA-256
+`cbe3b2cf2089822d8d4477c22781c03267186f04bf0abfd1682491e14a25afda`.
+`phoneme-array/numbers.wav` and `phoneme-array/test-sentence.wav` are
+companion proofs through the same system.
+
+The proof exists because the first build failed instructively. The
+recording script section E is "Numbers and letters": zero through nine,
+ten, eleven, twelve, twenty through ninety, one hundred, one thousand,
+one million, then A through Z. The first build assumed the reverse order
+and labeled 36 silence segments accordingly, shifting every label, so
+the alphabet sample called numbers with letters. Root cause was verified
+three ways: the script record, mel-DTW matching of segments to the
+separate number takes, and a local transcription proxy placing numbers
+at 0.46 to 15.48 seconds and letters A through Z at 15.78 to 22.72
+seconds. The NATO take under-segments (20 spans for 26 words) and is not
+labeled, on the principle that mislabeled units are worse than none. The
+regenerated alphabet is the corrected artifact.
+
+### 10.3 Augmentation measurement
+
+Pitch, time, and gain augmentation of the author's corpus was measured
+on the companion owned audio model, same architecture and initialization,
+held-out files never augmented. Pitch shifts of plus and minus one to
+three semitones with formant preservation, time stretch, and gain
+variants multiplied training context from 253.0 seconds to 3,257.7
+seconds. Held-out next-frame mean squared error improved from 0.1167 to
+0.1048, against 0.1198 for an unaugmented control at equal steps, so
+augmentation itself, not additional steps, drove the gain. Augmentation
+multiplies context; it does not create phoneme coverage. The phoneme
+array supplies articulation from recorded coverage; augmentation supplies
+robustness. Neither substitutes for the other.
+
+### 10.4 Honest scope
+
+Articulation today is sounded-out, not fluent text-to-speech.
+Proportional slicing of letter names is coarse alignment, not forced
+alignment; concatenation artifacts are expected; sentence intelligibility
+is weak and two attempted improvements measured worse and were reverted.
+The next step is forced alignment against the recorded phoneme word list
+and sentences for diphone units. What is proven is narrower and exact:
+arbitrary input words resolve to inspectable phoneme arrays and are
+pronounced from the author's recorded units alone, alphabet first.
+
 ## 7. Limitations
 
 - Rendering is procedural and abstract. No photoreal likeness is claimed
@@ -242,6 +320,9 @@ ownership constraint, in sound as in image.
 - Phonogram synthesis is harmonic tone, not speech or voice cloning. Voice
   likeness is disputed, not 100%. Reference encoding is coarse spectral
   estimation, labeled as such in each record.
+- Phoneme array articulation is sounded-out concatenation, not fluent
+  text-to-speech. Alignment is coarse, the HH unit is missing and routes
+  through a labeled fallback, and sentence intelligibility is weak.
 
 ## 8. Reproducibility
 
@@ -255,7 +336,8 @@ suites for both genomes.
 Licensing is split deliberately, best instrument per asset class rather
 than one license applied to everything.
 
-- Code (`phenogram.py`, `phonogram.py`, `generate.py`, `tests/`): Apache License 2.0,
+- Code (`phenogram.py`, `phonogram.py`, `phoneme_array.py`, `speak.py`,
+  `generate.py`, `tests/`): Apache License 2.0,
   see `LICENSE`. Chosen for its express patent grant and retaliation
   clause: implementers receive patent rights in the method as implemented,
   and lose them if they assert patents against it. Adoption with patent
@@ -270,7 +352,8 @@ than one license applied to everything.
   of the author's likeness or voice are not included in this repository
   as reusable assets, and all rights in the author's likeness, voice,
   name, and identity are expressly reserved. Generated tone-state WAV
-  files in `phonograms/` are method proofs, not a voice license. The
+  files in `phonograms/` and `phoneme-array/` are method proofs, not a
+  voice license. Source recordings are not in this repository. The
   licenses above cover code, text, and abstract procedural figures only.
   They do not authorize generating, distributing, or commercially using
   the author's likeness or voice.

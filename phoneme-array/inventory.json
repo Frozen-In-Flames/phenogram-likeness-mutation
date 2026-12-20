@@ -1,0 +1,553 @@
+{
+ "phoneme_units": [
+  "AA",
+  "AH",
+  "AY",
+  "B",
+  "CH",
+  "D",
+  "EH",
+  "EY",
+  "F",
+  "IY",
+  "JH",
+  "K",
+  "L",
+  "M",
+  "N",
+  "OW",
+  "P",
+  "R",
+  "S",
+  "T",
+  "UW",
+  "V",
+  "W",
+  "Y",
+  "Z"
+ ],
+ "unit_count": 25,
+ "word_units": [
+  "a",
+  "b",
+  "c",
+  "d",
+  "e",
+  "eight",
+  "f",
+  "five",
+  "four",
+  "g",
+  "h",
+  "i",
+  "j",
+  "k",
+  "l",
+  "m",
+  "n",
+  "nine",
+  "o",
+  "one",
+  "p",
+  "q",
+  "r",
+  "s",
+  "seven",
+  "six",
+  "t",
+  "three",
+  "two",
+  "u",
+  "v",
+  "w",
+  "x",
+  "y",
+  "z",
+  "zero"
+ ],
+ "segmentation": {
+  "E1.wav": {
+   "script_order": "numbers then letters",
+   "letters": "A-Z 15.78-22.72s verified"
+  },
+  "E3-nato-numbers.wav": {
+   "segments": 10,
+   "expected_labels": 10
+  },
+  "E2-nato-letters.wav": {
+   "segments": 20,
+   "expected_labels": 26,
+   "labeled": false,
+   "reason": "under-segments, labels would be wrong"
+  }
+ },
+ "dictionary_words": 319,
+ "unit_meta": {
+  "EY": {
+   "source": "E1.wav",
+   "label": "a",
+   "samples": 3941,
+   "sha256": "679d3130e1ca00a02762b165a1ddba6e3f3c5cbdc1166da49d99b2e1a1bc9bf4"
+  },
+  "B": {
+   "source": "E1.wav",
+   "label": "b",
+   "samples": 1796,
+   "sha256": "cf19676fdb680ca1c8027740d2a3246ba3b13d120aa7c6ac39675df9a5de9f71"
+  },
+  "IY": {
+   "source": "E1.wav",
+   "label": "d",
+   "samples": 3360,
+   "sha256": "48a71c85fa3e29aa6153c2a3043bd95c628dbf49ec59e7dc8044e11a17fa0a30"
+  },
+  "S": {
+   "source": "E1.wav",
+   "label": "c",
+   "samples": 2695,
+   "sha256": "cd77b2f638429114ad31377c4590ca3987fffc3b877189afd94d0428dab62f85"
+  },
+  "D": {
+   "source": "E1.wav",
+   "label": "d",
+   "samples": 3360,
+   "sha256": "5058d377d1f131ce8290699174e3efb08c800f387c064031586b96dfb7fa6cc5"
+  },
+  "EH": {
+   "source": "E1.wav",
+   "label": "l",
+   "samples": 2400,
+   "sha256": "483b1732605dbca50d7317adda8344c302bbb7d6e0a5e4a7d5c9df3b21845070"
+  },
+  "F": {
+   "source": "E1.wav",
+   "label": "f",
+   "samples": 759,
+   "sha256": "4d055ebbbdbc4f42e97675ac04824fa34d306f152428de077b423873eed22df4"
+  },
+  "JH": {
+   "source": "E1.wav",
+   "label": "g",
+   "samples": 1911,
+   "sha256": "1efcd0ef55bc37efafb751c978a567d6ae569ef138c1893e58bcc30627afba24"
+  },
+  "CH": {
+   "source": "E1.wav",
+   "label": "h",
+   "samples": 1060,
+   "sha256": "b717fd7917672fd6f4755f63a2b6b8be462b524ba806241813542d90b8afa2ec"
+  },
+  "AY": {
+   "source": "E1.wav",
+   "label": "i",
+   "samples": 3390,
+   "sha256": "bc4b833414e43b9c0e0d34ffa65f9708cf354708b37f0ff3e3270172b0eba09b"
+  },
+  "K": {
+   "source": "E1.wav",
+   "label": "k",
+   "samples": 1654,
+   "sha256": "a38500f5d2fc210bd9d088de3989c5aecbf2af8746b23cf1899487961152b24d"
+  },
+  "L": {
+   "source": "E1.wav",
+   "label": "l",
+   "samples": 2400,
+   "sha256": "793b94cfe72fedd168339dc4030cf5703fa2655cb98dc62974a04c928fb5f978"
+  },
+  "M": {
+   "source": "E1.wav",
+   "label": "m",
+   "samples": 1280,
+   "sha256": "1ace5d086c1801763a2e899dc59af4f898a96dfb1cb91d53155804592be34d2d"
+  },
+  "N": {
+   "source": "E1.wav",
+   "label": "n",
+   "samples": 960,
+   "sha256": "c019d1a7b4d62c55b369905e7d35df06cd11cee577c7bc76c02985ed1d3bb803"
+  },
+  "OW": {
+   "source": "E1.wav",
+   "label": "o",
+   "samples": 1118,
+   "sha256": "af1b360ba17faa2ea7c26dc774a84e0afeed4a399654a46f7c155098d7b1cf70"
+  },
+  "P": {
+   "source": "E1.wav",
+   "label": "p",
+   "samples": 1300,
+   "sha256": "3cdd7a1385d1b45c47be5dfd8502db40451f2064050f9e2a7695f30eb782becb"
+  },
+  "Y": {
+   "source": "E1.wav",
+   "label": "u",
+   "samples": 1116,
+   "sha256": "827918f6e4e146027dc010a842a960694e033af49fc6c4f37f077f6c9f85b20a"
+  },
+  "UW": {
+   "source": "E1.wav",
+   "label": "u",
+   "samples": 1116,
+   "sha256": "d7bf44faae94247b2daffb21d52cf294a1aa27049705fa0f871efa9c6e0382fa"
+  },
+  "AA": {
+   "source": "E1.wav",
+   "label": "r",
+   "samples": 1760,
+   "sha256": "7ccca2dbc169bf0abeccded7b44901ba128a80412f9594de4ac0a0579d92f025"
+  },
+  "R": {
+   "source": "E1.wav",
+   "label": "r",
+   "samples": 1760,
+   "sha256": "dd2535df6b03cc06572bead0af23ad10ee29cf474092308056a38dfd7de725b1"
+  },
+  "T": {
+   "source": "E1.wav",
+   "label": "t",
+   "samples": 2100,
+   "sha256": "866ff88e02cac7a5b1aeb473baea446d43cb85f231be3bbff72edaa6767e499b"
+  },
+  "V": {
+   "source": "E1.wav",
+   "label": "v",
+   "samples": 1215,
+   "sha256": "961918f0db9091a034bc74d2802f4375a01870b2a4321407dd0809c3379476ef"
+  },
+  "AH": {
+   "source": "E1.wav",
+   "label": "w",
+   "samples": 747,
+   "sha256": "0abce41791d6e9cab66a9785ceb77c4e0a7d159a9ca4767066ca44661b16d47c"
+  },
+  "W": {
+   "source": "E1.wav",
+   "label": "y",
+   "samples": 1280,
+   "sha256": "8ddc08a3da795788b97a8103042cf432d811eefb643846332213184ab1f49559"
+  },
+  "Z": {
+   "source": "E1.wav",
+   "label": "z",
+   "samples": 885,
+   "sha256": "b615697afbe6072ecc79e6f3ebbc6813ec4c263769afcde30cfc49851a2f37e7"
+  }
+ },
+ "fallback_map": {
+  "HH": "EY",
+  "IH": "IY",
+  "AE": "EH",
+  "AH": "AA",
+  "ER": "R",
+  "NG": "N",
+  "SH": "S",
+  "TH": "T",
+  "DH": "D",
+  "ZH": "Z",
+  "AO": "OW",
+  "AW": "AA",
+  "OY": "OW",
+  "UH": "UW",
+  "G": "K"
+ },
+ "samples": [
+  {
+   "text": "a b c d e f g h i j k l m n o p q r s t u v w x y z",
+   "file": "alphabet.wav",
+   "duration_s": 7.24,
+   "phoneme_arrays": {
+    "a": [
+     "WORD:a"
+    ],
+    "b": [
+     "WORD:b"
+    ],
+    "c": [
+     "WORD:c"
+    ],
+    "d": [
+     "WORD:d"
+    ],
+    "e": [
+     "WORD:e"
+    ],
+    "f": [
+     "WORD:f"
+    ],
+    "g": [
+     "WORD:g"
+    ],
+    "h": [
+     "WORD:h"
+    ],
+    "i": [
+     "WORD:i"
+    ],
+    "j": [
+     "WORD:j"
+    ],
+    "k": [
+     "WORD:k"
+    ],
+    "l": [
+     "WORD:l"
+    ],
+    "m": [
+     "WORD:m"
+    ],
+    "n": [
+     "WORD:n"
+    ],
+    "o": [
+     "WORD:o"
+    ],
+    "p": [
+     "WORD:p"
+    ],
+    "q": [
+     "WORD:q"
+    ],
+    "r": [
+     "WORD:r"
+    ],
+    "s": [
+     "WORD:s"
+    ],
+    "t": [
+     "WORD:t"
+    ],
+    "u": [
+     "WORD:u"
+    ],
+    "v": [
+     "WORD:v"
+    ],
+    "w": [
+     "WORD:w"
+    ],
+    "x": [
+     "WORD:x"
+    ],
+    "y": [
+     "WORD:y"
+    ],
+    "z": [
+     "WORD:z"
+    ]
+   },
+   "missing": [],
+   "sha256": "cbe3b2cf2089822d8d4477c22781c03267186f04bf0abfd1682491e14a25afda"
+  },
+  {
+   "text": "Frozen flames. Aries Hilton. Hello world.",
+   "file": "frozen-flames.wav",
+   "duration_s": 3.98,
+   "phoneme_arrays": {
+    "frozen": [
+     "F",
+     "R",
+     "OW",
+     "Z",
+     "AH",
+     "N"
+    ],
+    "flames": [
+     "F",
+     "L",
+     "EY",
+     "M",
+     "Z"
+    ],
+    "aries": [
+     "EH",
+     "R",
+     "IY",
+     "Z"
+    ],
+    "hilton": [
+     "HH",
+     "IH",
+     "L",
+     "T",
+     "AH",
+     "N"
+    ],
+    "hello": [
+     "HH",
+     "AH",
+     "L",
+     "OW"
+    ],
+    "world": [
+     "W",
+     "ER",
+     "L",
+     "D"
+    ]
+   },
+   "missing": [],
+   "sha256": "4e28a23d7f21ba9cea56248cc861111c8523056f995cb771c6b9fa4fce76ef93"
+  },
+  {
+   "text": "The survey book model converts reality into books.",
+   "file": "survey-book-model.wav",
+   "duration_s": 4.82,
+   "phoneme_arrays": {
+    "the": [
+     "DH",
+     "AH"
+    ],
+    "survey": [
+     "S",
+     "ER",
+     "V",
+     "EY"
+    ],
+    "book": [
+     "B",
+     "UH",
+     "K"
+    ],
+    "model": [
+     "M",
+     "AA",
+     "D",
+     "AH",
+     "L"
+    ],
+    "converts": [
+     "K",
+     "AA",
+     "N",
+     "V",
+     "ER",
+     "T",
+     "S"
+    ],
+    "reality": [
+     "R",
+     "IY",
+     "AE",
+     "L",
+     "AH",
+     "T",
+     "IY"
+    ],
+    "into": [
+     "IH",
+     "N",
+     "T",
+     "UW"
+    ],
+    "books": [
+     "B",
+     "UH",
+     "K",
+     "S"
+    ]
+   },
+   "missing": [],
+   "sha256": "e1b883a51c02d29ba4e45b4a84fc927efa6da1711859ec33d81f5ff60a0971f3"
+  },
+  {
+   "text": "Music sound voice. Fire ice light. Dream free true.",
+   "file": "music-sound-voice.wav",
+   "duration_s": 4.91,
+   "phoneme_arrays": {
+    "music": [
+     "M",
+     "Y",
+     "UW",
+     "Z",
+     "IH",
+     "K"
+    ],
+    "sound": [
+     "S",
+     "AW",
+     "N",
+     "D"
+    ],
+    "voice": [
+     "V",
+     "OY",
+     "S"
+    ],
+    "fire": [
+     "F",
+     "AY",
+     "R"
+    ],
+    "ice": [
+     "AY",
+     "S"
+    ],
+    "light": [
+     "L",
+     "AY",
+     "T"
+    ],
+    "dream": [
+     "D",
+     "R",
+     "IY",
+     "M"
+    ],
+    "free": [
+     "F",
+     "R",
+     "IY"
+    ],
+    "true": [
+     "T",
+     "R",
+     "UW"
+    ]
+   },
+   "missing": [],
+   "sha256": "105e607da423525e0a60bb55a47c4f42db47b01932c6a78c2e51c146fc5525dd"
+  },
+  {
+   "text": "One two three four five six seven eight nine ten.",
+   "file": "numbers.wav",
+   "duration_s": 3.82,
+   "phoneme_arrays": {
+    "one": [
+     "WORD:one"
+    ],
+    "two": [
+     "WORD:two"
+    ],
+    "three": [
+     "WORD:three"
+    ],
+    "four": [
+     "WORD:four"
+    ],
+    "five": [
+     "WORD:five"
+    ],
+    "six": [
+     "WORD:six"
+    ],
+    "seven": [
+     "WORD:seven"
+    ],
+    "eight": [
+     "WORD:eight"
+    ],
+    "nine": [
+     "WORD:nine"
+    ],
+    "ten": [
+     "T",
+     "EH",
+     "N"
+    ]
+   },
+   "missing": [],
+   "sha256": "5f75327ddba97f7e6ec9c9894f144b2c510122f17f9644e28948fcee0fe09f59"
+  }
+ ]
+}
