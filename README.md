@@ -14,6 +14,7 @@ Author: Aries Drake Hilton (Frozen In Flames). December 19, 2026.
 | Mutate between my likeness | Gaussian trait perturbation, uniform crossover with partial blend, smoothstep interpolation between state vectors | `mutate`, `crossover`, `interpolate` |
 | Likeness state | View, framing, and environment proxy traits of a reference render, plus scene traits of the procedural renderer | Twin-state phenograms, sample phenograms |
 | Selection | Owner verdict as fitness function over generated variants | Selection protocol, Section 4 |
+| Phonogram | Normalized voice trait vector in [0,1]^16: pitch, formants, timbre, cadence, breath, resonance | `phonogram` record, schema `fif-phonogram/1`, Section 9 |
 
 ## Abstract
 
@@ -173,6 +174,62 @@ consequence is selection toward a defined acceptance bar, 100%
 owner-verified likeness, with fitness, parentage, and seeds recorded so
 progress is auditable rather than asserted.
 
+## 9. Phonogram: the sound-side genome
+
+The phenogram encodes a visual likeness state. The phonogram encodes a
+voice state by the same architecture, so identity becomes traversable in
+both media under one operator family and one selection authority.
+
+### 9.1 Voice phenotype trait set
+
+Sixteen traits, normalized to [0,1], decoded with logarithmic scaling
+where perception is logarithmic: fundamental pitch and pitch range;
+first and second formant frequencies, formant gain, and resonance
+sharpness (Q); harmonic rolloff (spectral tilt), odd/even harmonic
+balance, and brightness; breath (aspiration noise); vibrato rate and
+depth; cadence (syllable-rate amplitude pulse); attack and decay; and
+sub-octave weight. The trait set separates source (pitch, vibrato),
+filter (formants, resonance), timbre (rolloff, odd/even, brightness,
+breath), and prosody (cadence, envelope), following classical
+source-filter voice production theory.
+
+### 9.2 Encoding, operators, synthesis
+
+Reference voice states are encoded from the author's own recordings only
+(humming, throat singing, and a reference song performance) by coarse
+spectral analysis of the loudest window: fundamental and formant peaks,
+spectral tilt, odd/even harmonic balance, high-frequency energy, and
+envelope modulation rate. Source recordings are not included in this
+repository; records carry content hashes and provenance only.
+
+Mutation, recombination, and interpolation are the identical deterministic
+operators of Section 3.2, applied to the voice genome. Synthesis is an
+owned harmonic source-filter renderer: harmonic series shaped by rolloff
+and formant emphasis, sub-octave, breath noise, vibrato and cadence
+modulation, and amplitude envelope. Zero third-party data, zero
+third-party model weights.
+
+### 9.3 Proofs and honest scope
+
+Reproduce with `python3 phonogram.py`. The demonstration generates a
+five-step morph between humming and throat-singing states, a five-step
+mutation walk from the reference song state, and a recombination strip
+with parents flanking the child, as WAV files in `phonograms/`, each
+content-hashed in `phonograms/phonograms.json`. Operator tests are in
+`tests/test_phonogram.py`.
+
+Scope is stated plainly. Synthesis today renders voice-like harmonic tone
+states for trait-space traversal and labeled corpus generation. It is not
+speech, not a voice clone, and voice likeness is disputed, not 100%. The
+acceptance bar is the same as the visual side: 100% owner-verified
+likeness under owner-verdict selection, fitness recorded per generation.
+When a learned owned-architecture voice model lands, the same genome
+conditions it and morphs become voice morphs without changing the
+operator layer. That continuity, one genome architecture across image
+and voice, is the composition this extension adds: renderer-independent
+identity state, owner verdict as fitness, corpus multiplication under an
+ownership constraint, in sound as in image.
+
 ## 7. Limitations
 
 - Rendering is procedural and abstract. No photoreal likeness is claimed
@@ -182,19 +239,23 @@ progress is auditable rather than asserted.
 - No learned image model is included. Corpus generation for owned-model
   training is implemented; training itself is future work.
 - Fitness measurements under the selection protocol are not yet reported.
+- Phonogram synthesis is harmonic tone, not speech or voice cloning. Voice
+  likeness is disputed, not 100%. Reference encoding is coarse spectral
+  estimation, labeled as such in each record.
 
 ## 8. Reproducibility
 
 Dependencies: Python 3, NumPy, Pillow. `python3 phenogram.py` regenerates
-all sequences deterministically. `python3 -m pytest tests/` runs the
-operator test suite.
+all visual sequences deterministically; `python3 phonogram.py` regenerates
+all voice sequences. `python3 -m pytest tests/` runs the operator test
+suites for both genomes.
 
 ## License
 
 Licensing is split deliberately, best instrument per asset class rather
 than one license applied to everything.
 
-- Code (`phenogram.py`, `generate.py`, `tests/`): Apache License 2.0,
+- Code (`phenogram.py`, `phonogram.py`, `generate.py`, `tests/`): Apache License 2.0,
   see `LICENSE`. Chosen for its express patent grant and retaliation
   clause: implementers receive patent rights in the method as implemented,
   and lose them if they assert patents against it. Adoption with patent
@@ -204,9 +265,12 @@ than one license applied to everything.
   Chosen for academic citation: reuse and adaptation are permitted with
   attribution to Aries Drake Hilton (Frozen In Flames), matching how a
   college or journal would cite a published method.
-- Likeness assets: no license is granted. Reference twin renders and any
-  depiction of the author's likeness are not included in this repository
-  as reusable assets, and all rights in the author's likeness, name, and
-  identity are expressly reserved. The licenses above cover code, text,
-  and abstract procedural figures only. They do not authorize generating,
-  distributing, or commercially using the author's likeness.
+- Likeness and voice assets: no license is granted. Reference twin
+  renders, reference voice recordings, and any depiction or reproduction
+  of the author's likeness or voice are not included in this repository
+  as reusable assets, and all rights in the author's likeness, voice,
+  name, and identity are expressly reserved. Generated tone-state WAV
+  files in `phonograms/` are method proofs, not a voice license. The
+  licenses above cover code, text, and abstract procedural figures only.
+  They do not authorize generating, distributing, or commercially using
+  the author's likeness or voice.
