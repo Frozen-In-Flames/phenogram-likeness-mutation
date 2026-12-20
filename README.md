@@ -191,4 +191,22 @@ operator test suite.
 
 ## License
 
-Apache License 2.0. See `LICENSE`.
+Licensing is split deliberately, best instrument per asset class rather
+than one license applied to everything.
+
+- Code (`phenogram.py`, `generate.py`, `tests/`): Apache License 2.0,
+  see `LICENSE`. Chosen for its express patent grant and retaliation
+  clause: implementers receive patent rights in the method as implemented,
+  and lose them if they assert patents against it. Adoption with patent
+  peace is the correct posture for a published method.
+- Method text and figures (this README, `proof/` strips): Creative
+  Commons Attribution 4.0 International, see `LICENSE-CC-BY-4.0.txt`.
+  Chosen for academic citation: reuse and adaptation are permitted with
+  attribution to Aries Drake Hilton (Frozen In Flames), matching how a
+  college or journal would cite a published method.
+- Likeness assets: no license is granted. Reference twin renders and any
+  depiction of the author's likeness are not included in this repository
+  as reusable assets, and all rights in the author's likeness, name, and
+  identity are expressly reserved. The licenses above cover code, text,
+  and abstract procedural figures only. They do not authorize generating,
+  distributing, or commercially using the author's likeness.
